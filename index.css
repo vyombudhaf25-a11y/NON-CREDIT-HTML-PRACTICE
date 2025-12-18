@@ -1,0 +1,137 @@
+/* body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+
+.header {
+    background-color: palegoldenrod;
+    height: 40px;
+}
+
+.navbar {
+    background-color: bisque;
+    height: 45px;
+}
+
+.navbar:hover {
+    background-color: palegreen;
+}
+
+
+.sidebar {
+    width: 200px;
+    background-color: black;
+    padding: 2px;
+    color: beige;
+}
+
+.content {
+    display: flex;
+    flex: 1;
+}
+
+.main {
+    flex: 1;
+    background-color: aquamarine;
+}
+
+
+.footer {
+    background-color: pink;
+} */
+
+
+
+.layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    grid-template-rows: 45px 45px 1fr 60px;
+    grid-template-areas:
+        "header header"
+        "navbar navbar"
+        "sidebar main"
+        "footer footer";
+    min-height: 100vh;
+}
+
+.header {
+    grid-area: header;
+    background-color: pink;
+}
+
+.navbar {
+    grid-area: navbar;
+    background-color: rgb(39, 110, 216);
+    text-align: center;
+}
+
+.navbar a {
+    margin: 10px;
+    text-decoration: none;
+    font-size: 24px;
+}
+
+.navbar a:hover {
+    margin: 10px;
+    text-decoration: none;
+    font-size: 23px;
+    color: white;
+    background-color: rgb(78, 48, 53);
+    border: 9px solid rgb(78, 48, 53);
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.sidebar {
+    grid-area: sidebar;
+    background-color: orange;
+    text-align: center;
+}
+
+.sidebar li {
+    font-size: 23px;
+    padding: 10px;
+}
+
+.sidebar li:hover {
+    margin: 10px;
+    text-decoration: none;
+    font-size: 30px;
+    color: white;
+    background-color: rgb(78, 48, 53);
+    border: 9px solid rgb(78, 48, 53);
+    transition: all 0.3s ease-in;
+}
+
+
+.main {
+    background-color: aquamarine;
+}
+
+.footer {
+    grid-area: footer;
+    background-color: rgb(166, 14, 78);
+}
+
+
+@media (max-width: 768px) {
+
+    .layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: 70px 50px auto 1fr 60px;
+        grid-template-areas:
+            "header"
+            "navbar"
+            "sidebar"
+            "main"
+            "footer";
+    }
+
+
+    .sidebar {
+        border-right: none;
+        border-bottom: 1px solid black;
+    }
+}
